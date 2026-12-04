@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Golf Bois 2027</title>
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#12284a">
+<meta name="apple-mobile-web-app-title" content="Golf Bois">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: phone-first trip app. Bottom tab bar with icons, six views, one colored card per day. */
+:root{--bg:#eef1f5;--card:#fbfcfe;--ink:#152036;--muted:#5a6575;--line:#cdd5df;--green:#12284a;--flag:#c9931c;--warn:#7a5200;--warnbg:#f8ecc8;
+--d1:#6a4a8c;--d2:#1f6f6a;--d3:#2b65a0;--d4:#a5562a;--on:#fff;
+--display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:"Barlow","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e131b;--card:#171f2b;--ink:#e6eaf1;--muted:#9aa6b6;--line:#2d3848;--green:#9fc0f2;--flag:#f0c04f;--warn:#f0c873;--warnbg:#3a3118;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e131b;--card:#171f2b;--ink:#e6eaf1;--muted:#9aa6b6;--line:#2d3848;--green:#9fc0f2;--flag:#f0c04f;--warn:#f0c873;--warnbg:#3a3118;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.4 var(--body)}
+main{max-width:480px;margin:0 auto;padding:env(safe-area-inset-top,0px) 14px calc(124px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0;line-height:1.05;text-wrap:balance}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--green)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header{padding:18px 0 12px}
+header h1{font-size:36px;font-weight:700;line-height:0}
+.logo{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+header p{margin:8px 0 0;color:var(--muted);font-size:13px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding:6px max(6px,calc(50% - 240px)) calc(22px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(6,1fr)}
+nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;color:var(--muted);text-decoration:none;font:600 11px/1 var(--body);border-radius:8px}
+nav svg{width:23px;height:23px}
+nav a[aria-current="page"]{color:var(--green)}
+nav a:focus-visible{outline:2px solid var(--flag);outline-offset:-2px}
+.view{display:flex;flex-direction:column;gap:12px}
+.view[hidden]{display:none}
+.view>h2{font-size:22px;font-weight:600;margin-top:10px}
+.hint{margin:0;color:var(--muted);font-size:13px}
+.pill{display:inline-block;font:600 11.5px/1 var(--body);text-transform:uppercase;letter-spacing:.05em;padding:5px 8px;border-radius:999px;background:var(--warnbg);color:var(--warn);white-space:nowrap}
+.lk a{font-weight:600;text-decoration:none}
+</style>
+<header>
+  <h1><img class="logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAEbAtADASIAAhEBAxEB/8QAHQABAAEEAwEAAAAAAAAAAAAAAAEFBgcIAgMECf/EAF4QAAEDAwEEBQUIDAkJBgYDAAEAAgMEBREGBwgSIRQxQVFhE3GBkaEiMkJiscHR0hUYIzNScnWCkqKysxY2U2Nzg5PC8CQmNUNFZHSU4hclRFWE4Sc0N1RW8ZWjpP/EABsBAQEBAQEBAQEAAAAAAAAAAAABAgMEBQYH/8QAKBEBAAICAQQDAAMAAwEBAAAAAAECERIDITFBUQQTMgUiUhQjJDNh/9oADAMBAAIRAxEAPwDalETrQOtMJhMIIU4TCICIiAiKEBFOEwgYTqREBERATChThBCnHJEQMIiICIhQRzTCnCYQAhCIgIiIBTCJhAwmEwiAEREBEKhBOFCKcIIUhEQEREBQVKYQMKMKcIgIiICIiBhMKFOEDChSiAiIgIoKnCCEU4TCAgREBCQEK153ldqWrNFajtFt09dPsfC6kdWSFkbXOleHloDi4H3OB1duVa1mZxCTOGwqLHVVtLqqHTdgq3UsU1bcqCKqkcTwsBc0ZwBz6yV4odpV5meD5GjAPYGO+lfL+T/KcPBbS708fxuS8bVZSRWVQ69mcB0mkYR3xux7Crktt+obpygmHlO2N3J3qXT4/wDI8HP0rbqzycF6fqFRwpAUZymV73FKc1CIJKhThEDCIiAmUTCCEwiICkJhEBERAREQOaYTCYQFHUpRAREQEREBERATCIgIiICIiAhREEBSiICIiAiIgFOtEQEREBERAREQOtERAREQEREAoiIGEREBERAREQO1MIiAiIgIiICIiBhERAREQEREBERAREQEREA9S1K3wDjXNn/JJ/euW2p6lqVvfj/Pmz/kl371y6cX6Yv2X5dG8Wl9F/kSn/Zaoo29RXZXj/NTRn5Epv2WrjSdYX88/mZ/9Nn6H4X/AMYVmBuI10ve6F4ka4te05DgcEFdsP3peec8l8fjtNbZh6ZiJ7rp0/r4xubTXQlzOps+OY/GHb51fUFRHUxNkikbIxwyHNOQVg/4auWw3arthb5GU8B643c2lfp/gfzNqYpzdYfO+R8GJ/tRk9FQ6bVNI9rekgwOPWetvrVQivFvnbxR1tO4f0gX6bj+Zw8kZrZ8y3HaveHtReV1zomY4qunGTgZkHMr1Beit4t2ZxgREWkFBUogYREQEREBERATCIgIiICIiAiIgIihBKJlEBERAREQERMoCIiAiIgImUygZREQEREBERARMqMoJyiBEBERARO1MoCJlEBERAREQEymVBQSiBEBERAREygZRR1lSgIiICIiAiZUZQSiIgIiICImUBMplQEElam73rc63s/5Kd+9ctsitUd7kZ1taPyU796V04v0xydl9XDlpPRv5Epv2WrqpTzHNdl05aU0b+Raf9lq81IeYX89/mY/9Nn6H4P/AMoV2L731rzT5xheiA/c10zjkvi1jq9TxtH3QKs0WPcqkDk9VSkf71ehJVGpJ8kcK2rlI5uerl3hXNMMw57F57fo2s1BO10hNPR5BdKRzcO5o+dev4vx+Xltijz8nLSkf2dGzywyXa6suEzP8lo3cQJHvpOwejr9Sy0F5rdb6a1UcVJSRNihjGGtHy+JXpX7n4Xx/p44r5fF5uTe2U5TKhF7HJKIEQEREBEymUDKKFKAiIgIiICIiAoKlR1oGURSEBERAREKCEyiICYUhEBERATKFQgIiIClECAiIgFQhRARSgQEREBChUICKUCCFKEIgIiFAUIiAp9ChSgBERATKZUdiAiJhAClEQEREBQpUICKcIgBERAREyggoiICKcIgFapb24zra0fko/vStrStT97t2NbWj8lH965dOL9MX7MhVdHNXab0bT00T5pnWWn4WMGT71vPzKv2bZhXSNbLcKsU2efkoxxOHnPUrp2cxMOhNNzFjfKfYqmaXY548mOWe5XLjuXyOX+K4uTlnkv1y9lPl3rSK1W3T6FtcLA13l5T3ufj5Fzl0PaJW48nK3xbIVcOPMmF1j+O+PEfmGPv5Pazptm1G9/FFXVLPAhrl2QaAiicM10rmjs4AFd2FGFif4v48znVf+Ty+1KpNN0FKQfJmVw5gyHi9iqoAA5DkiL18Xx+PijFIw5WvNpzMiIi7MikJhEBERAyoREBEU4QQpREBERAUc1KYQEKKEEhMIiBhERAREQEwiIGEwiICIiAiIgYTkiIGEwiICIiAmERAwmE7UQMIiICIiCCmFOEQMIiICIiAiIghThEQMIiICIiAoU4TCBhERAREQEKKEE45JhAiAiIgIURA61ClAgYQBEQEREArU/e7Gdb2n8lO/euW2BWqO90P897R+SnfvXLrxfpjk7NitnH/wBP9N/kym/dtVxgK3NnH8QNN/kym/dtVyBc57tR2MIiKKIiIHWoUphBGApwiICIiAmERBHJFOEQMIiICIiAo7VKIGEREBFBUoCIiAiIgIiICIiAiIgIiZQEwiICIiAiIgIiIGEREBERAREKAiZRAREQEREBERACIiAiIgIiICBEQEREBERAREygFAERAREQERMoCImUBERAREQERMoBWqW9yM62tP5Kd+9ctrStU97j+Otp/JTv3rl14v0xydmxOzr+IOnPyZTfu2q4gre2d/xB05+TKb921XEFzt3ajsIiKKImUCAiIgIiICImUAoERAREQEREBEyiAiIgIiICIUQERO1BGVOVCIJygQIgIiICKCiCcqCpyoQSiIgIiFATKjKnKBlAoUoCIiAihMlBJKhMoglECICIhQEUZRBJQKFIQEREBFBTKCVCKcoAREQEROxATKjKICBEQSiIgImVGUE5RQiAFKhSgIiICFQiAiIgkrVPe4P+etp/JTv3rltYtUt7g/562n8lO/euXTh/bHJ2bF7Ov4g6c/JlN+7arhCt3Z1/EDTf5Mpv3bVcSxbu1HZOU5KEyoopTKICIiAmVHaiCcooQIJREQERQgnKZUZU5QQpUKUBERATKZTKAnUidaAhRMIIUphEBERAQplQgIEUoIwpREBETKAnNQimQREVyJCImUBOtQiZDCIiBhSEQlARMoUAqMIiAiKUDCImUBEyiCEwiYQApTCICIiAiEZTCCFOEx4ogYREQE60TCAoU4TCCFOERAwiIgIhUICIiZDrUomUBapb3H8drT+Sj+9ctrcrVPe1aXa2tQ7rUf3rl04f2xydmxOzv+IOnPyZTfu2q4uat7Z3/ELTn5Mpv3bVcPpWLd2o7CnChMrOVThFGVOUyCKEVBERTInCJlFQREQFCJhATCnCICIiAo7VKhBJUYU4TCBhERAREQEREBEyoyoJULhLNHAwvke1jR1uccAekq1b3tY0Np0H7JaqtMLm9cbJxI/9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" alt="Jolley Golf Bois" width="720" height="285"></h1>
+  <p>Sat Feb 20 to Tue Feb 23 · CasaBlanca Resort, Mesquite · 4 rounds</p>
+</header>
+
+<style>
+.hero{background:var(--green);border-color:var(--green);color:var(--bg);padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+.hero .big{font:700 58px/.9 var(--display);grid-row:1/3;color:#f0c04f}
+:root[data-theme="dark"] .hero,.hero{background:#12284a;border-color:#12284a;color:#fff}
+.hero b{font:600 20px/1.1 var(--display);text-transform:uppercase;align-self:end}
+.hero span{font-size:13px;opacity:.9;align-self:start}
+.day .hd{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;color:var(--on);overflow:hidden}
+.day.dh .hd{background:#12284a}
+.day.dh .room{border-bottom:1px solid var(--line)}
+.day.d1 .hd{background:var(--d1)}.day.d2 .hd{background:var(--d2)}.day.d3 .hd{background:var(--d3)}.day.d4 .hd{background:var(--d4)}
+.day .hd>div,.day .hd .pill{position:relative;z-index:1}
+.day .hd h3{font-size:22px;font-weight:600}
+.day .hd small{display:block;font-size:12.5px;opacity:.92;margin-top:2px}
+.art{position:absolute;right:0;bottom:0;width:150px;height:60px}
+.day.today{outline:3px solid var(--flag);outline-offset:1px}
+.opt{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 12px;border-bottom:1px dashed var(--line)}
+.opt b{font-weight:500}
+.opt small{grid-column:1;color:var(--muted);font-size:12.5px}
+.opt .p{grid-row:1/4;grid-column:2;align-self:center;font:600 21px/1 var(--display)}
+.star::after{content:" ⚑";color:var(--flag)}
+.opt:has(+ .facts){border-bottom:0}
+.facts{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:8px 12px;font-size:13.5px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts.f4{grid-template-columns:1fr 1.25fr 1fr 1fr;border-top:0}
+.facts.f4 div{padding:9px 8px 9px 10px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.facts.f4 span{font-weight:400}
+.day .hd .lk{margin-top:5px;opacity:1}
+.day .hd .lk a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.facts span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.grp{display:grid;grid-template-columns:86px 1fr;gap:4px 10px;padding:9px 12px;border-bottom:1px solid var(--line);align-items:center}
+.grp:last-child{border-bottom:0}
+.grp .g{font:600 16px/1.1 var(--display);text-transform:uppercase}
+.grp .g small{display:block;font:600 13.5px/1.3 var(--body);text-transform:none;color:var(--ink)}
+.who{display:flex;flex-wrap:wrap;gap:5px}
+.who span{font-size:13.5px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--bg)}
+.note{padding:8px 12px;font-size:13px;color:var(--muted)}
+.wx{padding:11px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.wx small{grid-column:1;color:var(--muted);font-size:12.5px}
+.wx .p{grid-row:1/3;grid-column:2;font:600 21px/1 var(--display);text-align:right}
+.wx .p small{display:block;font:400 11.5px/1.3 var(--body)}
+</style>
+<section class="view" id="plan-view">
+  <div class="card hero"><div class="big num" id="cd-n">4</div><b id="cd-t">Rounds in four days</b><span id="cd-s">First tee Saturday Feb 20, near St. George</span></div>
+  <h2>Itinerary</h2>
+  <div id="days" class="view" style="gap:12px">
+  <article class="card day d1" data-date="2027-02-20">
+    <div class="hd"><svg class="art" viewBox="0 0 120 48" aria-hidden="true"><circle cx="88" cy="30" r="13" fill="#fff" opacity=".3"/><polygon points="0,48 0,31 18,31 22,22 50,22 56,35 80,35 86,27 120,27 120,48" fill="#fff" opacity=".22"/></svg><div><h3>Sat Feb 20 · SunRiver</h3><small>St. George, UT · Mountain time</small><small class="lk"><a href="https://www.google.com/maps/search/?api=1&query=SunRiver+Golf+Club+St.+George+UT" target="_blank" rel="noopener">Map</a> · <a href="tel:+14359860001">435-986-0001</a></small></div><span class="pill">Not booked</span></div>
+    <div class="facts f4"><div><span>Green fee</span>$115</div><div><span>Temps</span>58° to 68°</div><div><span>Sunset</span>6:19 pm</div><div><span>Dark</span>6:46 pm</div></div>
+    <div class="grp"><div class="g">Group 1<small>12:30 pm</small></div><div class="who"><span>Cole</span><span>Augmon</span><span>Scott</span><span>Keldon</span></div></div>
+    <div class="grp"><div class="g">Group 2<small>12:40 pm</small></div><div class="who"><span>Chris</span><span>Matt</span><span>Brian</span></div></div>
+    <div class="note">Latest tee time to finish before dark is 1:30, and that is cutting it close. Check in at CasaBlanca after the round.</div>
+  </article>
+  <article class="card day d2" data-date="2027-02-21">
+    <div class="hd"><svg class="art" viewBox="0 0 120 48" aria-hidden="true"><polygon points="0,48 10,20 22,34 34,8 48,36 60,16 74,38 88,12 102,34 112,22 120,30 120,48" fill="#fff" opacity=".2"/><polygon points="0,48 16,34 30,42 46,30 62,44 80,32 96,42 120,36 120,48" fill="#fff" opacity=".18"/></svg><div><h3>Sun Feb 21 · Wolf Creek</h3><small>Mesquite, NV · Pacific time</small><small class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Wolf+Creek+Golf+Club+Mesquite+NV" target="_blank" rel="noopener">Map</a></small></div><span class="pill">Not booked</span></div>
+    <div class="facts f4"><div><span>Green fee</span>$330</div><div><span>Temps</span>48° to 66°</div><div><span>Sunset</span>5:22 pm</div><div><span>Dark</span>5:49 pm</div></div>
+    <div class="grp"><div class="g">Group 1<small>9:30 am</small></div><div class="who"><span>Chris</span><span>Brian</span><span>Matt</span><span>Scott</span></div></div>
+    <div class="grp"><div class="g">Group 2<small>9:40 am</small></div><div class="who"><span>Cole</span><span>Augmon</span><span>Keldon</span></div></div>
+  </article>
+  <article class="card day d3" data-date="2027-02-22">
+    <div class="hd"><svg class="art" viewBox="0 0 120 48" aria-hidden="true"><ellipse cx="44" cy="43" rx="40" ry="5" fill="#fff" opacity=".25"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"><path d="M92 48 Q95 32 90 18"/><path d="M90 18 Q78 9 68 16"/><path d="M90 18 Q80 20 74 29"/><path d="M90 18 Q102 8 113 14"/><path d="M90 18 Q102 20 108 29"/></g></svg><div><h3>Mon Feb 22 · CasaBlanca</h3><small>Mesquite, NV · Pacific time</small><small class="lk"><a href="https://www.google.com/maps/search/?api=1&query=CasaBlanca+Golf+Club+Mesquite+NV" target="_blank" rel="noopener">Map</a> · <a href="tel:+17023466764">702-346-6764</a></small></div><span class="pill">Not booked</span></div>
+    <div class="facts f4"><div><span>Green fee</span>$132</div><div><span>Temps</span>52° to 66°</div><div><span>Sunset</span>5:23 pm</div><div><span>Dark</span>5:50 pm</div></div>
+    <div class="grp"><div class="g">Group 1<small>10:00 am</small></div><div class="who"><span>Chris</span><span>Cole</span><span>Brian</span><span>Keldon</span></div></div>
+    <div class="grp"><div class="g">Group 2<small>10:10 am</small></div><div class="who"><span>Augmon</span><span>Matt</span><span>Scott</span></div></div>
+    <div class="note">Green fee is the hotel guest rate.</div>
+  </article>
+  <article class="card day d4" data-date="2027-02-23">
+    <div class="hd"><svg class="art" viewBox="0 0 120 48" aria-hidden="true"><polygon points="0,48 0,37 20,37 24,18 44,18 48,37 66,37 70,26 96,26 100,37 120,37 120,48" fill="#fff" opacity=".22"/><g opacity=".5"><path d="M58 37V20" stroke="#fff" stroke-width="2"/><polygon points="58,20 68,23.5 58,27" fill="#fff"/></g></svg><div><h3>Tue Feb 23 · Copper Rock</h3><small>Hurricane, UT · Mountain time</small><small class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Copper+Rock+Golf+Course+Hurricane+UT" target="_blank" rel="noopener">Map</a></small></div><span class="pill">Not booked</span></div>
+    <div class="facts f4"><div><span>Green fee</span>$100</div><div><span>Temps</span>40° to 67°</div><div><span>Sunset</span>6:22 pm</div><div><span>Dark</span>6:49 pm</div></div>
+    <div class="grp"><div class="g">Group 1<small>9:00 am</small></div><div class="who"><span>Brian</span><span>Cole</span><span>Augmon</span><span>Matt</span></div></div>
+    <div class="grp"><div class="g">Group 2<small>9:10 am</small></div><div class="who"><span>Chris</span><span>Scott</span><span>Keldon</span></div></div>
+    <div class="note">Drive home after the round.</div>
+  </article>
+  </div>
+  <p class="hint">Tap Map to open directions. Mesquite is one hour behind St. George, and tee times there are in Pacific time. Dark is the end of civil twilight, when it is too dark to play. Tee times are placeholders until booked, and temperatures are a guess from last February.</p>
+
+  <h2>Hotel</h2>
+  <article class="card day dh">
+    <div class="hd"><div><h3>CasaBlanca Resort</h3><small>Mesquite, NV · Pacific time</small><small class="lk"><a href="https://www.google.com/maps/search/?api=1&query=CasaBlanca+Resort+Casino+Mesquite+NV" target="_blank" rel="noopener">Map</a> · <a href="tel:+18774382929">877-438-2929</a></small></div><span class="pill">Not booked</span></div>
+    <div class="facts f4" style="grid-template-columns:1fr 1fr 1fr 1fr"><div><span>Per night</span>$100</div><div><span>Check in</span>Sat 20</div><div><span>Check out</span>Tue 23</div><div><span>Nights</span>3</div></div>
+    <div class="room"><div class="g">Room 1</div><div class="p num">$150<small>each</small></div><div class="who"><span>Matt</span><span>Cole</span></div><div class="code">Confirmation: <b>Not booked yet</b></div></div>
+    <div class="room"><div class="g">Room 2</div><div class="p num">$150<small>each</small></div><div class="who"><span>Augmon</span><span>Brian</span></div><div class="code">Confirmation: <b>Not booked yet</b></div></div>
+    <div class="room"><div class="g">Room 3</div><div class="p num">$100<small>each</small></div><div class="who"><span>Scott</span><span>Keldon</span><span>Chris</span></div><div class="code">Confirmation: <b>Not booked yet</b></div></div>
+    <div class="note">Each room is $300 for the three nights, split by who is in it. Taxes, resort fees and any extra-person charge are not included.</div>
+  </article>
+</section>
+
+<style>
+.pickc{display:flex;flex-direction:column;gap:6px;padding:12px}
+.pickc label,.mp label{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.pickc select,.mp select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;width:100%}
+.scw{overflow-x:auto}
+.scs{display:flex;flex-direction:column;gap:12px}
+.pk{position:fixed;left:0;right:0;bottom:calc(79px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--card);border-top:3px solid var(--flag);box-shadow:0 -6px 18px rgba(0,0,0,.2);padding:8px max(10px,calc(50% - 236px)) 10px}
+.pk[hidden]{display:none}
+.pkh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.pkh b{font:600 19px/1 var(--display);text-transform:uppercase}
+.pkh button,.pkf button{font:600 14px/1 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer}
+.pkg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pkg button small{display:block;font:600 10px/1 var(--body);text-transform:uppercase;letter-spacing:.03em;opacity:.8;margin-top:3px}
+.pkg button{height:56px;font:600 24px/1 var(--display);border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.pkg button.par{background:var(--green);color:var(--bg);border-color:var(--green)}
+.pkg #pk-plus{font-size:18px}
+.pkf{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.pk button:focus-visible{outline:2px solid var(--flag);outline-offset:1px}
+.sc input{cursor:pointer;caret-color:transparent}
+.sc input.cur{outline:3px solid var(--flag);outline-offset:1px;background:var(--card)}
+body.picking main{padding-bottom:calc(330px + env(safe-area-inset-bottom,0px))}
+.seg.seg3{grid-template-columns:1fr 1fr 1fr}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{text-align:left;border:2px solid var(--tc);border-radius:10px;padding:10px 12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.tile b{display:block;font:600 20px/1.1 var(--display);text-transform:uppercase}
+.tile small{font-size:12.5px;color:var(--muted)}
+.tile[aria-pressed="true"]{background:var(--tc);color:var(--on)}
+.tile[aria-pressed="true"] small{color:var(--on);opacity:.92}
+.tile:focus-visible{outline:2px solid var(--flag);outline-offset:2px}
+.gt{font-size:18px;font-weight:600;margin-top:6px;text-transform:none;font-family:var(--body);font-size:14px;color:var(--muted)}
+#scores-view,#games-view{--cc:var(--d1)}
+.cbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;margin:0 -14px;padding:9px 14px;background:var(--cc);color:var(--on);font:600 19px/1 var(--display);text-transform:uppercase;letter-spacing:.03em}
+.cap{background:var(--cc);color:var(--on);font:600 17px/1 var(--display);text-transform:uppercase;letter-spacing:.03em;padding:9px 8px 7px;border-bottom:1px solid rgba(255,255,255,.3)}
+#scores-view .sc thead th,#games-view .sc thead th{background:var(--cc);color:var(--on)}
+#scores-view .card.scw,#games-view .card.scw{border-color:var(--cc)}
+table.sc{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13px}
+.sc col.l{width:46px}.sc col.t{width:34px}
+.sc th,.sc td{padding:3px 1px;text-align:center;border-bottom:1px solid var(--line)}
+.sc thead th{background:var(--green);color:var(--bg);font:600 15px/1 var(--display);padding:9px 1px}
+.sc thead th:first-child,.sc tbody th,.sc td:first-child{text-align:left;padding-left:8px}
+.sc thead th:first-child,.sc thead th:last-child{font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+.sc tr.par td{background:var(--warnbg);color:var(--warn);font-weight:600;padding:7px 1px;font-size:14px}
+.sc tr.par td:first-child{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;padding-left:8px}
+.sc tbody th{font:600 13px/1 var(--body)}
+.sc td.s{font-weight:600;font-variant-numeric:tabular-nums}
+.sc td.w{color:#1d7a46}
+.sc td.l{color:#b3402c}
+.sc td{position:relative}
+.dot{position:absolute;top:1px;right:2px;width:5px;height:5px;border-radius:50%;background:var(--flag);pointer-events:none}
+.dot.d2{box-shadow:-7px 0 0 var(--flag)}
+.lockrow{display:flex;flex-direction:column;gap:8px;padding:12px;font-size:13.5px;color:var(--muted)}
+.amrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px 12px}
+.amrow label{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin-bottom:4px}
+.amrow .amtbox{grid-row:auto;grid-column:auto}
+.amrow .amtbox input{width:100%;min-width:0}
+.wrow{display:grid;grid-template-columns:70px 1fr 1fr 1fr;gap:5px;padding:7px 10px;border-bottom:1px solid var(--line);align-items:center}
+.wrow:last-child{border-bottom:0}
+.wn{font:600 14px/1 var(--body);text-align:left;background:none;border:0;color:var(--ink);padding:8px 0;cursor:pointer}
+.chip{font:600 12px/1 var(--body);padding:9px 2px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--muted);text-decoration:line-through;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--bg);text-decoration:none}
+.chip:disabled,.wn:disabled{opacity:.6;cursor:default}
+.chip:focus-visible,.wn:focus-visible{outline:2px solid var(--flag);outline-offset:1px}
+.srow{display:flex;align-items:baseline;gap:6px;padding:11px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.srow:last-child{border-bottom:0}
+.srow b{font:600 18px/1 var(--display);text-transform:uppercase}
+.srow .amt{margin-left:auto;font:700 20px/1 var(--display);font-variant-numeric:tabular-nums}
+.brow{display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.brow:last-child{border-bottom:0}
+.brow b{font-weight:600}
+.brow small{display:block;color:var(--muted);font-size:12.5px}
+.brow .amt{font-weight:600;font-variant-numeric:tabular-nums}
+.sc input{width:30px;height:34px;text-align:center;font:600 16px/1 var(--body);color:var(--ink);background:transparent;border:1.5px solid transparent;border-radius:5px;padding:0}
+.sc input.e{background:var(--bg);border:1px solid var(--line)}
+.sc input.b1{border:2px solid var(--green);border-radius:50%;color:var(--green)}
+.sc input.b2{border:4px double var(--green);border-radius:50%;color:var(--green)}
+.sc input.o1{border:1.5px solid var(--ink);border-radius:0}
+.sc input.o2{border:4px double var(--ink);border-radius:0}
+.sc input:focus-visible,.pickc select:focus-visible,.mp select:focus-visible,.seg button:focus-visible{outline:2px solid var(--flag);outline-offset:1px}
+.sc input[disabled]{opacity:.85}
+.sc tr:last-child td,.sc tr:last-child th{border-bottom:0}
+.sc.tt{table-layout:auto}
+.sc.tt td,.sc.tt tbody th{padding:8px 4px}
+.sc.tt thead th{font-size:12.5px;text-transform:uppercase;letter-spacing:.02em;padding:9px 4px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);align-items:center}
+.key i{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.mp{padding:12px;display:flex;flex-direction:column;gap:10px}
+.mp .pick{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}
+.mp .pick>span{font:600 16px/1 var(--display);text-transform:uppercase;color:var(--muted);padding-bottom:11px}
+.mp .pick div{display:flex;flex-direction:column;gap:4px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{font:600 15px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;padding:9px;border:0;background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--green);color:var(--bg)}
+.res{font:700 26px/1.1 var(--display);text-transform:uppercase;color:var(--green);text-wrap:balance}
+.mpi{font-size:13px;color:var(--muted);margin:0}
+.strip{display:grid;grid-template-columns:repeat(9,1fr);gap:3px}
+.strip div{font:600 11px/1.2 var(--body);text-align:center;padding:4px 0;border-radius:4px;border:1px solid var(--line);min-height:36px}
+.strip div small{display:block;font-weight:400;font-size:10px;opacity:.75}
+.strip .wa{background:var(--green);color:var(--bg);border-color:var(--green)}
+.strip .wb{background:var(--flag);color:#152036;border-color:var(--flag)}
+.stk{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.stk small{grid-column:1;color:var(--muted);font-size:12.5px}
+.amtbox{grid-row:1/3;grid-column:2;display:flex;align-items:center;gap:4px;font:600 20px/1 var(--display)}
+.amtbox input{width:64px;font:600 18px/1 var(--body);text-align:center;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 4px}
+.amtbox input:focus-visible{outline:2px solid var(--flag);outline-offset:1px}
+.nas{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.nr{display:grid;grid-template-columns:74px 1fr auto;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.nr:last-child{border-bottom:0}
+.nr b{font:600 15px/1.1 var(--display);text-transform:uppercase}
+.nr .amt{font-weight:600;font-variant-numeric:tabular-nums;color:var(--green);min-width:34px;text-align:right}
+.nr.tot{background:var(--bg);font-weight:600}
+</style>
+<section class="view" id="scores-view">
+  <div class="cbar" id="sc-bar">SunRiver · Sat Feb 20</div>
+  <select id="sc-course" hidden aria-hidden="true" tabindex="-1"></select>
+  <div class="tiles" id="sc-tiles">
+    <button type="button" class="tile" data-c="sunriver" style="--tc:var(--d1)" aria-pressed="true"><b>SunRiver</b><small>Sat Feb 20</small></button>
+    <button type="button" class="tile" data-c="wolfcreek" style="--tc:var(--d2)" aria-pressed="false"><b>Wolf Creek</b><small>Sun Feb 21</small></button>
+    <button type="button" class="tile" data-c="casablanca" style="--tc:var(--d3)" aria-pressed="false"><b>CasaBlanca</b><small>Mon Feb 22</small></button>
+    <button type="button" class="tile" data-c="copperrock" style="--tc:var(--d4)" aria-pressed="false"><b>Copper Rock</b><small>Tue Feb 23</small></button>
+  </div>
+  <h2>Scorecard</h2>
+  <p class="hint" id="sc-status" role="status">Tap a box, then tap the score. Birdies get a circle, bogeys a square.</p>
+  <div class="key"><span><i style="border:2px solid var(--green);border-radius:50%"></i>Birdie</span><span><i style="border:4px double var(--green);border-radius:50%"></i>Eagle</span><span><i style="border:1.5px solid var(--ink)"></i>Bogey</span><span><i style="border:4px double var(--ink)"></i>Double or worse</span><span><i style="width:6px;height:6px;border-radius:50%;background:var(--flag);vertical-align:2px"></i>Gets a stroke</span></div>
+  <div class="seg seg3" id="sc-grp" role="group" aria-label="Which golfers to show">
+    <button type="button" data-g="0" aria-pressed="true">Group 1</button>
+    <button type="button" data-g="1" aria-pressed="false">Group 2</button>
+    <button type="button" data-g="all" aria-pressed="false">Everyone</button>
+  </div>
+  <p class="hint" id="sc-grp-names" style="margin-top:-6px"></p>
+  <div class="scs" id="sc-wrap"></div>
+  <div class="card lockrow"><span id="lk-msg">Lock the round when everyone is done, so a score cannot be changed by accident.</span><button type="button" class="btn" id="lk-btn">Finish and lock round</button></div>
+
+  <h2>Round leaderboard</h2>
+  <div id="sc-board"></div>
+  <p class="hint">Net is the total minus that golfer's handicap strokes on the holes played. Pars and hole handicaps come from online scorecards, so check them against the card at the course. Money and matches are on the Games tab.</p>
+</section>
+
+<section class="view" id="board-view">
+  <h2>Total pot</h2>
+  <div class="card hero"><div class="big num" id="pot-total">$560</div><b>For the whole trip</b><span>Four rounds, counting who is in each game</span></div>
+  <article class="card">
+    <div class="ol"><b>Main game</b><span class="num" id="pot-m">$280</span></div>
+    <div class="ol"><b>Skins</b><span class="num" id="pot-s">$140</span></div>
+    <div class="ol"><b>Deuces</b><span class="num" id="pot-d">$140</span></div>
+    <div class="ol"><b>Paid out so far</b><span class="num" id="pot-out">$0</span></div>
+    <div class="ol"><b>Still to play for</b><span class="num" id="pot-left">$560</span></div>
+  </article>
+
+  <h2>Trip leaderboard</h2>
+  <div id="sc-trip"></div>
+  <p class="hint">Running total of every score entered, across all four days, ranked by score to par. Won is pot money from finished rounds. Who owes who is on the Games tab under Trip money.</p>
+</section>
+
+<style>
+.pot{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.pot:last-child{border-bottom:0}
+.pot small{grid-column:1;color:var(--muted);font-size:12.5px}
+.pot .p{grid-row:1/3;grid-column:2;font:600 22px/1 var(--display);text-align:right}
+.pot .p small{display:block;font:400 11.5px/1.3 var(--body)}
+.rules{margin:0;padding:10px 12px 10px 28px;font-size:13.5px}
+.rules li{margin-bottom:4px}
+.pts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.pts div{padding:8px 4px;text-align:center;border-right:1px solid var(--line);font:600 20px/1.1 var(--display)}
+.pts div:last-child{border-right:0}
+.pts span{display:block;font:400 11px/1.3 var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.hc{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);align-items:center;font-size:14px}
+.hc:last-child{border-bottom:0}
+.hc b{font-weight:500}
+.hc span{text-align:right}
+.hc span small{display:block;font-size:11px;color:var(--muted)}
+.hc .q{font:600 19px/1 var(--display);color:var(--green)}
+.hch{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.hch span:first-child{text-align:left}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:var(--green);color:var(--bg)}
+.gh h3{font-size:20px;font-weight:600}
+.gh span{font:600 18px/1 var(--display)}
+</style>
+<section class="view" id="games-view">
+  <div class="cbar" id="gm-bar">SunRiver · Sat Feb 20</div>
+  <div class="tiles" id="gm-tiles">
+    <button type="button" class="tile" data-c="sunriver" style="--tc:var(--d1)" aria-pressed="true"><b>SunRiver</b><small>Sat Feb 20</small></button>
+    <button type="button" class="tile" data-c="wolfcreek" style="--tc:var(--d2)" aria-pressed="false"><b>Wolf Creek</b><small>Sun Feb 21</small></button>
+    <button type="button" class="tile" data-c="casablanca" style="--tc:var(--d3)" aria-pressed="false"><b>CasaBlanca</b><small>Mon Feb 22</small></button>
+    <button type="button" class="tile" data-c="copperrock" style="--tc:var(--d4)" aria-pressed="false"><b>Copper Rock</b><small>Tue Feb 23</small></button>
+  </div>
+  <h2>This round</h2>
+  <div class="card mp">
+    <div class="seg" role="group" aria-label="Main game">
+      <button type="button" id="gm-chi" aria-pressed="true">Chicago</button>
+      <button type="button" id="gm-stb" aria-pressed="false">Stableford</button>
+    </div>
+  </div>
+  <p class="sub">Buy-in per golfer, this round</p>
+  <div class="card amrow">
+    <div><label for="am-m">Main</label><div class="amtbox"><span>$</span><input id="am-m" type="text" inputmode="decimal" maxlength="5" value="10" autocomplete="off"></div></div>
+    <div><label for="am-s">Skins</label><div class="amtbox"><span>$</span><input id="am-s" type="text" inputmode="decimal" maxlength="5" value="5" autocomplete="off"></div></div>
+    <div><label for="am-d">Deuces</label><div class="amtbox"><span>$</span><input id="am-d" type="text" inputmode="decimal" maxlength="5" value="5" autocomplete="off"></div></div>
+  </div>
+  <p class="sub">Who's in</p>
+  <div class="card" id="who"></div>
+  <p class="hint" id="who-msg" role="status" style="margin-top:-4px">Tap a game to take a golfer out of it or put them back. Tap a name to switch all three.</p>
+  <p class="sub">Running total, this round</p>
+  <div class="card scw"><table class="sc tt"><thead><tr><th>Golfer</th><th id="gm-head">Chi</th><th>Skins</th><th>2s</th><th>In</th><th>Wins</th><th>Net</th></tr></thead><tbody id="gm-body"></tbody></table></div>
+  <p class="hint" id="gm-note">Enter scores above and the pot works itself out here.</p>
+
+  <h2>Match play</h2>
+  <div class="card mp">
+    <div class="pick">
+      <div><label for="mp-a">Golfer</label><select id="mp-a"></select></div>
+      <span>vs</span>
+      <div><label for="mp-b">Golfer</label><select id="mp-b"></select></div>
+    </div>
+    <div class="seg" role="group" aria-label="Scoring">
+      <button type="button" id="mp-gross" aria-pressed="true">Gross</button>
+      <button type="button" id="mp-net" aria-pressed="false">Net</button>
+    </div>
+    <div class="stk">
+      <label for="mp-stake">Stake per match</label>
+      <div class="amtbox"><span>$</span><input id="mp-stake" type="text" inputmode="decimal" maxlength="5" value="5" autocomplete="off"></div>
+      <small id="mp-stake-t">Front, back and 18: $15 on the line</small>
+    </div>
+    <p class="mpi" id="mp-count"></p>
+    <div class="res" id="mp-out">Enter scores to see the match</div>
+    <p class="mpi" id="mp-info"></p>
+    <div class="strip" id="mp-strip"></div>
+    <div class="nas" id="mp-nas"></div>
+    <button type="button" class="btn" id="mp-save">Save this bet</button>
+    <p class="mpi" id="mp-msg" role="status">Saving a bet shares it with everyone and adds it to Trip money.</p>
+  </div>
+  <div class="card" id="mp-bets" hidden></div>
+  <p class="hint">In match play, Net gives the higher handicap one stroke on the hardest holes, and the stake is paid three times: front nine, back nine and the overall match. The stake box is saved on this phone until you tap Save this bet.</p>
+
+  <h2>Trip money</h2>
+  <p class="sub">Who pays who</p>
+  <article class="card" id="st-list"><div class="srow"><span>Nothing to settle yet.</span></div></article>
+  <p class="sub">Where everyone stands</p>
+  <div class="card scw" style="--cc:var(--green)"><table class="sc tt"><thead><tr><th>Golfer</th><th>Paid in</th><th>Pots</th><th>Bets</th><th>Net</th></tr></thead><tbody id="st-body"></tbody></table></div>
+  <p class="hint" id="st-note"></p>
+  <p class="hint">This assumes no cash changes hands during the trip. Each golfer's buy-ins for the games they are in, their pot winnings and their saved match bets are netted into the fewest payments. A round counts once everyone in it has 18 holes entered or it is locked. Pots use the main game picked at the top of this tab.</p>
+</section>
+
+<section class="view" id="rules-view">
+  <h2>The pot</h2>
+  <article class="card">
+    <div class="pot"><b>Buy-in</b><small>Each golfer, each round</small><span class="p num">$20</span></div>
+    <div class="pot"><b>Main game</b><small>Chicago or Stableford · pays top 2</small><span class="p num">$10<small>$70 pot</small></span></div>
+    <div class="pot"><b>Deuce pot</b><small>Score a 2 on any hole</small><span class="p num">$5<small>$35 pot</small></span></div>
+    <div class="pot"><b>Skins pot</b><small>Birdie or better only</small><span class="p num">$5<small>$35 pot</small></span></div>
+  </article>
+  <p class="hint">These are the starting amounts. The buy-in for each game can be changed per round on the Scores tab. Pots are for seven golfers. <span class="pill">Draft</span> The $5 and $5 split and the payouts below are a starting point to confirm.</p>
+
+  <h2>Main game payouts</h2>
+  <article class="card">
+    <div class="pot"><b>1st place</b><small>Ties split the money</small><span class="p num">$45</span></div>
+    <div class="pot"><b>2nd place</b><small>Ties split the money</small><span class="p num">$25</span></div>
+  </article>
+
+  <h2>Handicaps</h2>
+  <article class="card">
+    <div class="hc hch"><span>Golfer</span><span>Index</span><span>Stableford start</span><span>Chicago start</span></div>
+    <div class="hc"><b>Augmon</b><span class="num">0.6</span><span class="num">0<small>1 stroke</small></span><span class="num q">-38</span></div>
+    <div class="hc"><b>Matt</b><span class="num">2.8</span><span class="num">0<small>3 strokes</small></span><span class="num q">-36</span></div>
+    <div class="hc"><b>Brian</b><span class="num">8.9</span><span class="num">0<small>9 strokes</small></span><span class="num q">-30</span></div>
+    <div class="hc"><b>Cole</b><span class="num">10.9</span><span class="num">0<small>11 strokes</small></span><span class="num q">-28</span></div>
+    <div class="hc"><b>Chris</b><span class="num">14.3</span><span class="num">0<small>14 strokes</small></span><span class="num q">-25</span></div>
+    <div class="hc"><b>Scott</b><span class="num">25</span><span class="num">0<small>25 strokes</small></span><span class="num q">-14</span></div>
+    <div class="hc"><b>Keldon</b><span class="num">25</span><span class="num">0<small>25 strokes</small></span><span class="num q">-14</span></div>
+  </article>
+  <p class="hint">Stableford: everyone starts at 0, and your strokes come off your score on your hardest holes. Chicago: you start below zero by your quota (39 minus your handicap) and climb from there. Indexes as of Dec 3, 2026, rounded. Course handicaps shift a stroke or two by course and tees, so recheck on the day.</p>
+
+  <h2>How each game works</h2>
+  <article class="card">
+    <div class="gh"><h3>Chicago</h3><span>Beat your quota</span></div>
+    <ul class="rules">
+      <li>You start in the hole: 39 minus your course handicap, as a negative. A 10 handicap starts at -29.</li>
+      <li>Every hole adds points from your raw score. No strokes are given, because the handicap is already in your start.</li>
+      <li>Double bogey or worse adds 0. You never lose points.</li>
+      <li>Highest number at the end wins, even if everyone is still below zero.</li>
+    </ul>
+    <div class="pts"><div>1<span>Bogey</span></div><div>2<span>Par</span></div><div>4<span>Birdie</span></div><div>8<span>Eagle</span></div></div>
+  </article>
+
+  <article class="card">
+    <div class="gh"><h3>Stableford</h3><span>Most points</span></div>
+    <ul class="rules">
+      <li>Everyone starts at 0 and adds points on every hole.</li>
+      <li>Your handicap gives you strokes instead of a head start: one off your score on each of your hardest holes, by the handicap row on the course's own card.</li>
+      <li>Points come from that net score. Net double bogey or worse is 0, so pick up and move on.</li>
+      <li>Most points wins. You never lose points.</li>
+    </ul>
+    <div class="pts"><div>1<span>Bogey</span></div><div>2<span>Par</span></div><div>3<span>Birdie</span></div><div>4<span>Eagle</span></div></div>
+  </article>
+
+  <article class="card">
+    <div class="gh"><h3>Deuce pot</h3><span>$35</span></div>
+    <ul class="rules">
+      <li>Anyone who scores a 2 on any hole gets a share.</li>
+      <li>The pot is split by the number of deuces. Two deuces is $17.50 each.</li>
+      <li>If nobody makes a 2, the deuce pot is added to that round's skins pot.</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <div class="gh"><h3>Skins</h3><span>$35</span></div>
+    <ul class="rules">
+      <li>Win a hole outright with the lowest score to take a skin.</li>
+      <li>It has to be a birdie or better. A par never wins a skin.</li>
+      <li>If two players tie the low score, nobody gets that hole.</li>
+      <li>The pot is split by skins won. No skins means it carries to the next round.</li>
+    </ul>
+  </article>
+</section>
+
+<style>
+.eat{list-style:none;margin:0;padding:0}
+.eat li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.eat li:last-child{border-bottom:0}
+.eat b{font-weight:500}
+.eat small{display:block;color:var(--muted);font-size:12.5px}
+.eat .lk{font-size:13px;text-align:right;white-space:nowrap}
+.sub{font:600 13px/1 var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:4px 0 -4px}
+</style>
+<section class="view" id="eat-view">
+  <h2>Places we've tried</h2>
+  <article class="card"><ul class="eat">
+    <li><div><b>Los Lupes</b><small>Mexican</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Los+Lupes+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Ritas &amp; Fajitas</b><small>Mexican</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Ritas+%26+Fajitas+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>CasaBlanca food court</b><small>At the hotel</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=CasaBlanca+food+court+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Wedgies Sports Bar &amp; Grill</b><small>Open 24 hours</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Wedgies+Sports+Bar+%26+Grill+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Bella&#x27;s Pizza</b><small>Closed Sunday</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Bella%27s+Pizza+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+  </ul></article>
+  <h2>Places to try</h2>
+  <p class="sub">Mesquite</p>
+  <article class="card"><ul class="eat">
+    <li><div><b>Katherine&#x27;s Steakhouse</b><small>At CasaBlanca</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Katherine%27s+Steakhouse+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Gregory&#x27;s Mesquite Grill</b><small>Steakhouse, Eureka</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Gregory%27s+Mesquite+Grill+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Samurai 21</b><small>Japanese</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Samurai+21+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Jersey Joe&#x27;s</b><small>American</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Jersey+Joe%27s+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Peggy Sue&#x27;s 50&#x27;s Diner</b><small>Diner</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Peggy+Sue%27s+50%27s+Diner+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>1880 Grille</b><small>Falcon Ridge</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=1880+Grille+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Scotty&#x27;s Bar &amp; Grill</b><small>Falcon Ridge Golf Course</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Scotty%27s+Bar+%26+Grill+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>The Smoke Shack</b><small>Ribs, Stateline Casino</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=The+Smoke+Shack+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>The Worden</b></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=The+Worden+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Golden West</b></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Golden+West+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Mason Street Courtyard</b><small>Eureka</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Mason+Street+Courtyard+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Town Square Buffet</b><small>Eureka</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Town+Square+Buffet+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>CasaBlanca Mesa Buffet</b><small>At the hotel</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=CasaBlanca+Mesa+Buffet+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Sierra&#x27;s Buffet</b><small>Virgin River</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Sierra%27s+Buffet+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Virgin River Café</b><small>Open 24 hours</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Virgin+River+Caf%C3%A9+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>88 Seats</b><small>Virgin River</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=88+Seats+Mesquite+NV" target="_blank" rel="noopener">Map</a></span></li>
+  </ul></article>
+  <p class="sub">St. George</p>
+  <article class="card"><ul class="eat">
+    <li><div><b>Painted Pony</b></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Painted+Pony+St.+George+UT" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Street Eats</b></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Street+Eats+St.+George+UT" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Pig&#x27;s Ear</b></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Pig%27s+Ear+St.+George+UT" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Nonna Ina</b><small>Italian</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Nonna+Ina+St.+George+UT" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Book Club Bistro</b></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Book+Club+Bistro+St.+George+UT" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Cosmopolitan Grill</b></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Cosmopolitan+Grill+St.+George+UT" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Craft and Kitchen</b></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Craft+and+Kitchen+St.+George+UT" target="_blank" rel="noopener">Map</a></span></li>
+    <li><div><b>Xetava</b><small>Ivins</small></div><span class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Xetava+St.+George+UT" target="_blank" rel="noopener">Map</a></span></li>
+  </ul></article>
+  <p class="hint">Map opens a search for the place by name. The places to try come from current guides and haven't been checked for hours.</p>
+</section>
+
+<style>
+.room{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:11px 12px;border-bottom:1px solid var(--line);align-items:center}
+.room:last-child{border-bottom:0}
+.room .g{font:600 17px/1.1 var(--display);text-transform:uppercase}
+.room .p{font:600 19px/1 var(--display);text-align:right}
+.room .p small{display:block;font:400 11.5px/1.3 var(--body);color:var(--muted)}
+.room .who{grid-column:1/-1}
+.room .code{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.room .code b{color:var(--ink);font-weight:600}
+.owe{padding:12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.owe div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.owe label{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.owe select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 4px;width:100%}
+.ol{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-top:1px solid var(--line);font-size:14px}
+.ol b{font-weight:500}
+.ol.t{background:var(--green);color:var(--bg);font:700 22px/1.1 var(--display);text-transform:uppercase;padding:11px 12px}
+.form{display:flex;flex-direction:column;gap:6px;padding:12px}
+.form[hidden]{display:none}
+.form label{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.form select,.form textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;width:100%}
+.form textarea{min-height:76px;resize:vertical}
+.form select:focus-visible,.form textarea:focus-visible,.btn:focus-visible,.del:focus-visible,.owe select:focus-visible{outline:2px solid var(--flag);outline-offset:2px}
+.btn{margin-top:4px;font:600 17px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;background:var(--green);color:var(--bg);border:0;border-radius:999px;padding:11px 16px;cursor:pointer}
+.btn[disabled]{opacity:.5;cursor:default}
+.nt{padding:10px 12px;border-bottom:1px solid var(--line)}
+.nt:last-child{border-bottom:0}
+.nt .m{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}
+.nt .m b{color:var(--ink);font-size:14px}
+.nt p{margin:3px 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.del{font:inherit;font-size:12.5px;color:var(--flag);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+</style>
+
+
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>window.GB_FB={apiKey:"AIzaSyB9tHJijSBUiP1Gyw6jhOCNQiZMfMM8a9w",authDomain:"golf-bois-2027.firebaseapp.com",databaseURL:"https://golf-bois-2027-default-rtdb.firebaseio.com",projectId:"golf-bois-2027",storageBucket:"golf-bois-2027.firebasestorage.app",messagingSenderId:"753717236192",appId:"1:753717236192:web:6111ff290d3e9abbd91b85"};</script>
+<div class="pk" id="pk" hidden>
+  <div class="pkh"><b id="pk-lbl">Pick a score</b><button type="button" id="pk-done">Done</button></div>
+  <div class="pkg">
+    <button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5">5</button>
+    <button type="button" data-n="6">6</button><button type="button" data-n="7">7</button><button type="button" data-n="8">8</button><button type="button" data-n="9">9</button><button type="button" id="pk-plus">10+</button>
+  </div>
+  <div class="pkf"><button type="button" id="pk-clear">Clear</button><button type="button" id="pk-skip">Skip</button></div>
+</div>
+<nav aria-label="Sections">
+  <a href="#plan" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Plan</span></a>
+  <a href="#scores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg><span>Scores</span></a>
+  <a href="#board"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-8M12 20V5M19 20v-5" stroke-width="3"/></svg><span>Board</span></a>
+  <a href="#games"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M14.6 9.6c-.5-1-1.5-1.4-2.6-1.4-1.4 0-2.5.8-2.5 1.9 0 2.6 5.1 1.2 5.1 3.9 0 1.1-1.2 1.9-2.6 1.9-1.1 0-2.2-.5-2.6-1.5"/></svg><span>Games</span></a>
+  <a href="#rules"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h10a2 2 0 0 1 2 2v16l-3-2-3 2-3-2-3 2V5a2 2 0 0 1 2-2zM9 8h6M9 12h6"/></svg><span>Rules</span></a>
+  <a href="#eat"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v18M5 3v5a2 2 0 0 0 4 0V3M17 21V3c-2 2-3 4.5-3 8h3"/></svg><span>Eat</span></a>
+</nav>
+<script>
+(function(){
+  var names=['plan','scores','board','games','rules','eat'];
+  var tabs=[].slice.call(document.querySelectorAll('nav a'));
+  function show(name){
+    if(names.indexOf(name)<0) name='plan';
+    names.forEach(function(n){document.getElementById(n+'-view').hidden=(n!==name);});
+    var pk=document.getElementById('pk');if(pk&&name!=='scores'){pk.hidden=true;document.body.classList.remove('picking');}
+    tabs.forEach(function(a){
+      if(a.getAttribute('href')==='#'+name) a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  tabs.forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var name=a.getAttribute('href').slice(1);
+      try{history.replaceState(null,'','#'+name);}catch(err){}
+      show(name);
+      window.scrollTo(0,0);
+    });
+  });
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1));});
+  show(location.hash.slice(1));
+})();
+</script>
+<script>
+(function(){
+  var n=document.getElementById('cd-n'),t=document.getElementById('cd-t'),s=document.getElementById('cd-s'),days=document.getElementById('days');
+  var DATES=['2027-02-20','2027-02-21','2027-02-22','2027-02-23'];
+  var today='';
+  try{today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}catch(e){}
+  var i=DATES.indexOf(today),start=new Date('2027-02-20T12:00:00-07:00').getTime(),now=Date.now();
+  if(i>=0){
+    n.textContent=String(i+1);t.textContent='Day '+(i+1)+' of 4';s.textContent="Today's round is at the top";
+    var card=days.querySelector('[data-date="'+today+'"]');
+    if(card){card.classList.add('today');days.insertBefore(card,days.firstChild);}
+  }else if(now<start){
+    var d=Math.ceil((start-now)/86400000);
+    n.textContent=String(d);t.textContent=d===1?'Day to the first tee':'Days to the first tee';s.textContent='Saturday Feb 20, near St. George';
+  }else{
+    n.textContent='4';t.textContent='Rounds in the books';s.textContent='Feb 20 to 23, 2027';
+  }
+})();
+</script>
+<script>
+(function(){
+  var COURSES=[
+    {id:'sunriver',day:'Sat',name:'SunRiver',when:'Sat',par:[4,4,3,4,4,4,5,3,4,4,3,5,4,3,5,3,5,4],hcp:[11,7,15,3,5,13,1,17,9,10,16,4,2,18,6,14,8,12]},
+    {id:'wolfcreek',day:'Sun',name:'Wolf Creek',when:'Sun',par:[5,4,3,4,5,4,4,3,4,4,3,5,4,4,3,4,5,4],hcp:[9,1,7,15,3,11,13,5,17,2,16,8,14,4,18,10,6,12]},
+    {id:'casablanca',day:'Mon',name:'CasaBlanca',when:'Mon',par:[4,5,4,3,4,5,4,3,4,4,5,4,4,3,5,3,4,4],hcp:[17,15,5,9,1,11,3,7,13,4,8,6,18,16,14,10,2,12]},
+    {id:'copperrock',day:'Tue',name:'Copper Rock',when:'Tue',par:[5,4,4,3,5,4,3,4,4,4,4,5,4,4,3,5,3,4],hcp:[14,2,16,12,8,18,4,6,10,7,9,13,1,3,17,11,15,5]}
+  ];
+  var PLAYERS=['Augmon','Matt','Brian','Cole','Chris','Scott','Keldon'];
+  var SHORT={Augmon:'Aug',Matt:'Matt',Brian:'Bri',Cole:'Cole',Chris:'Chr',Scott:'Sco',Keldon:'Kel'};
+  var STROKES={Augmon:1,Matt:3,Brian:9,Cole:11,Chris:14,Scott:25,Keldon:25};
+  function $(id){return document.getElementById(id);}
+  var sel=$('sc-course'),wrap=$('sc-wrap'),board=$('sc-board'),boardBody=null,boardRows={},status=$('sc-status'),selA=$('mp-a'),selB=$('mp-b');
+  var out=$('mp-out'),info=$('mp-info'),strip=$('mp-strip'),bGross=$('mp-gross'),bNet=$('mp-net');
+  var HELP="Tap a box, then tap the score. Birdies get a circle, bogeys a square.";
+  var course=COURSES[0],scores={},mode='gross',db=null,shared=false,readOnly=false,unsub=null;
+  var chain=Promise.resolve(),inputs={},sums={},timer=null,all={},DAYS=['Sat','Sun','Mon','Tue'],tripEl=$('sc-trip'),tripBody=null,tripRows={};
+
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+  function say(t){status.textContent=t;}
+  function val(p,h){var v=scores[p]&&scores[p][h];return (typeof v==='number'&&v>0)?v:null;}
+  function clone(o){var r={};PLAYERS.forEach(function(p){var s=o&&o[p];if(s&&typeof s==='object'){r[p]={};for(var h=1;h<=18;h++){var v=s[h];if(typeof v==='number'&&v>0&&v<30)r[p][h]=v;}}});return r;}
+  function localKey(id){return 'gb-sc-'+id;}
+  function loadAllLocal(){all={};COURSES.forEach(function(c){try{all[c.id]=clone(JSON.parse(localStorage.getItem(localKey(c.id))||'{}'));}catch(e){all[c.id]={};}});}
+  function saveLocal(){try{localStorage.setItem(localKey(course.id),JSON.stringify(scores));}catch(e){}}
+  function useCourse(){scores=all[course.id]||(all[course.id]={});}
+  function applySnap(snap){var n={};snap.docs.forEach(function(d){n[d.id]=clone((d.data()||{}).s);});all=n;useCourse();}
+
+  function buildTrip(){
+    tripEl.textContent='';tripRows={};
+    var card=el('div','card scw'),t=el('table','sc tt'),thead=el('thead'),hr=el('tr');
+    ['Golfer'].concat(DAYS,['Total','Net','To par','Won']).forEach(function(x){hr.appendChild(el('th','',x));});
+    thead.appendChild(hr);t.appendChild(thead);
+    var tb=el('tbody');
+    PLAYERS.forEach(function(p){
+      var r=el('tr'),th=el('th','',p);th.scope='row';r.appendChild(th);
+      var cells={};
+      DAYS.concat(['tot','net','rel','won']).forEach(function(k){var td=el('td','s','');cells[k]=td;r.appendChild(td);});
+      tripRows[p]={row:r,cells:cells};tb.appendChild(r);
+    });
+    tripBody=tb;t.appendChild(tb);card.appendChild(t);tripEl.appendChild(card);
+  }
+  function tripPaint(){
+    if(!tripBody)return;
+    var rank=[],won={};
+    var tm=tripMoney();won=tm.won;settlePaint(tm);
+    PLAYERS.forEach(function(p){
+      var day={},tot=0,n=0,rel=0,got=0,st=STROKES[p];
+      COURSES.forEach(function(c){
+        var sc=all[c.id]&&all[c.id][p];if(!sc)return;
+        for(var h=1;h<=18;h++){
+          var v=sc[h];
+          if(typeof v==='number'&&v>0){
+            day[c.day]=(day[c.day]||0)+v;tot+=v;n++;rel+=v-c.par[h-1];
+            if(st!==null){var x=c.hcp[h-1];got+=(x<=st?1:0)+(x<=st-18?1:0);}
+          }
+        }
+      });
+      var C=tripRows[p].cells;
+      DAYS.forEach(function(d){C[d].textContent=day[d]?String(day[d]):'';});
+      C.tot.textContent=n?String(tot):'';
+      C.net.textContent=n?(st===null?'\u2013':String(tot-got)):'';
+      C.rel.textContent=n?(rel===0?'E':(rel>0?'+'+rel:String(rel))):'';
+      C.won.textContent=won[p]?money(won[p]):'';
+      rank.push({p:p,n:n,rel:rel});
+    });
+    rank.sort(function(a,b){
+      if(!a.n!==!b.n)return a.n?-1:1;
+      if(a.n&&a.rel!==b.rel)return a.rel-b.rel;
+      return PLAYERS.indexOf(a.p)-PLAYERS.indexOf(b.p);
+    });
+    rank.forEach(function(x){tripBody.appendChild(tripRows[x.p].row);});
+  }
+
+  function build(){
+    wrap.textContent='';board.textContent='';inputs={};sums={};boardRows={};
+    PLAYERS.forEach(function(p){sums[p]={};});
+    function nine(from,to,key,label,plist,gname){
+      var card=el('div','card scw'),t=el('table','sc'),cg=el('colgroup');
+      card.appendChild(el('div','cap',gname+' \u00b7 '+(key==='out'?'Front 9':'Back 9')));
+      var c0=el('col');c0.className='l';cg.appendChild(c0);
+      for(var k=from;k<=to;k++)cg.appendChild(el('col'));
+      var c1=el('col');c1.className='t';cg.appendChild(c1);t.appendChild(cg);
+      var thead=el('thead'),hr=el('tr');hr.appendChild(el('th','','Hole'));
+      for(var h=from;h<=to;h++)hr.appendChild(el('th','',String(h)));
+      hr.appendChild(el('th','',label));thead.appendChild(hr);t.appendChild(thead);
+      var tb=el('tbody'),pr=el('tr','par'),pt=0;pr.appendChild(el('td','','Par'));
+      for(h=from;h<=to;h++){pt+=course.par[h-1];pr.appendChild(el('td','',String(course.par[h-1])));}
+      pr.appendChild(el('td','',String(pt)));tb.appendChild(pr);
+      plist.forEach(function(p){
+        var r=el('tr'),th=el('th','',SHORT[p]);th.title=p;th.scope='row';r.appendChild(th);
+        for(var h=from;h<=to;h++){
+          var td=el('td'),inp=el('input');
+          inp.type='text';inp.inputMode='none';inp.readOnly=true;inp.maxLength=2;inp.autocomplete='off';inp.addEventListener('click',(function(p,h){return function(){pkShow(p,h);};})(p,h));
+          inp.id='sc-'+p.toLowerCase()+'-'+h;inp.setAttribute('aria-label',p+' hole '+h);
+          (function(p,h,inp){inp.addEventListener('change',function(){edit(p,h,inp.value);});})(p,h,inp);
+          inputs[p+'-'+h]=inp;td.appendChild(inp);
+          var sx=STROKES[p],hx=course.hcp[h-1],kx=sx===null?0:((hx<=sx?1:0)+(hx<=sx-18?1:0));
+          if(kx)td.appendChild(el('i','dot'+(kx>1?' d2':'')));
+          r.appendChild(td);
+        }
+        var sd=el('td','s','');sums[p][key]=sd;r.appendChild(sd);tb.appendChild(r);
+      });
+      t.appendChild(tb);card.appendChild(t);wrap.appendChild(card);
+    }
+    var gs=GROUPS[course.id]||[],pl=PLAYERS,gname=course.name;
+    if(gsel!=='all'&&gs[+gsel]){pl=gs[+gsel];gname=course.name+' \u00b7 Group '+(+gsel+1);}
+    grpBtns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-g')===gsel?'true':'false');});
+    cur=null;curList=pl;pick.hidden=true;document.body.classList.remove('picking');
+    grpNames.textContent=pl===PLAYERS?'All seven golfers':pl.join(', ');
+    nine(1,9,'out','Out',pl,gname);
+    nine(10,18,'in','In',pl,gname);
+    var card=el('div','card scw'),t=el('table','sc tt'),thead=el('thead'),hr=el('tr');
+    ['Golfer','Out','In','Total','Net','To par','Thru'].forEach(function(x){hr.appendChild(el('th','',x));});
+    thead.appendChild(hr);t.appendChild(thead);
+    var tb=el('tbody');
+    PLAYERS.forEach(function(p){
+      var r=el('tr'),th=el('th','',p);th.scope='row';r.appendChild(th);
+      ['o2','i2','tot','net','rel','thru'].forEach(function(k){var td=el('td','s','');sums[p][k]=td;r.appendChild(td);});
+      boardRows[p]=r;tb.appendChild(r);
+    });
+    boardBody=tb;t.appendChild(tb);card.appendChild(t);board.appendChild(card);
+  }
+
+  function paint(){
+    var rank=[];
+    PLAYERS.forEach(function(p){
+      var o=0,i=0,on=0,inn=0,rel=0,got=0,st=STROKES[p];
+      for(var h=1;h<=18;h++){
+        var v=val(p,h),inp=inputs[p+'-'+h];
+        if(inp){
+          inp.value=v===null?'':String(v);
+          var df=v===null?null:v-course.par[h-1];inp.className=df===null?'e':(df<=-2?'b2':df===-1?'b1':df===1?'o1':df>=2?'o2':'');if(cur&&cur.p===p&&cur.h===h)inp.className+=' cur';
+          inp.disabled=readOnly||!!locks[course.id];
+        }
+        if(v!==null){rel+=v-course.par[h-1];if(st!==null){var x=course.hcp[h-1];got+=(x<=st?1:0)+(x<=st-18?1:0);}if(h<=9){o+=v;on++;}else{i+=v;inn++;}}
+      }
+      rank.push({p:p,n:on+inn,rel:rel});
+      var S=sums[p];if(!S)return;
+      if(S.out)S.out.textContent=on?String(o):'';
+      if(S['in'])S['in'].textContent=inn?String(i):'';
+      S.o2.textContent=on?String(o):'';
+      S.i2.textContent=inn?String(i):'';
+      S.tot.textContent=(on+inn)?String(o+i):'';
+      S.net.textContent=(on+inn)?(st===null?'\u2013':String(o+i-got)):'';
+      S.rel.textContent=(on+inn)?(rel===0?'E':(rel>0?'+'+rel:String(rel))):'';
+      S.thru.textContent=(on+inn)?String(on+inn):'';
+    });
+    if(boardBody){
+      rank.sort(function(a,b){
+        if(!a.n!==!b.n)return a.n?-1:1;
+        if(a.n&&a.rel!==b.rel)return a.rel-b.rel;
+        return PLAYERS.indexOf(a.p)-PLAYERS.indexOf(b.p);
+      });
+      rank.forEach(function(x){if(boardRows[x.p])boardBody.appendChild(boardRows[x.p]);});
+    }
+    tripPaint();
+    gamesPaint();
+    lockPaint();
+    betsPaint();
+    match();
+  }
+
+  var nas=$('mp-nas'),stakeEl=$('mp-stake'),stakeT=$('mp-stake-t');
+  function pairKey(){return 'gb-stake-'+[selA.value,selB.value].sort().join('-');}
+  function stake(){var v=parseFloat(stakeEl.value);return (v>0&&v<10000)?v:0;}
+  function loadStake(){var v='5';try{v=localStorage.getItem(pairKey())||'5';}catch(e){}stakeEl.value=v;}
+  stakeEl.addEventListener('input',function(){try{localStorage.setItem(pairKey(),stakeEl.value);}catch(e){}match();});
+  function nassau(res,pa,pb){
+    nas.textContent='';
+    function seg(from,to){
+      var up=0,pl=0,dec=null,n=to-from+1;
+      for(var h=from;h<=to;h++){
+        if(res[h]===undefined)continue;
+        if(!dec){pl++;up+=res[h];if(Math.abs(up)>n-pl)dec={up:up,left:n-pl};}
+      }
+      return {up:up,pl:pl,dec:dec,n:n};
+    }
+    var bal=0,any=false,st=stake();
+    stakeT.textContent='Front, back and 18: '+money(st*3)+' on the line';
+    [['Front 9',1,9],['Back 9',10,18],['Overall',1,18]].forEach(function(x){
+      var s=seg(x[1],x[2]),lead=s.up>0?pa:pb,m=Math.abs(s.up),txt,amt='';
+      if(!s.pl)txt='Not started';
+      else if(s.dec){txt=lead+' wins '+(s.dec.left>0?(m+' & '+s.dec.left):(m+' up'));bal+=s.up>0?st:-st;amt=money(st);any=true;}
+      else if(s.pl===s.n){txt='Tied';amt='Push';any=true;}
+      else txt=s.up===0?('All square after '+s.pl):(lead+' '+m+' up after '+s.pl);
+      var r=el('div','nr');r.appendChild(el('b','',x[0]));r.appendChild(el('span','',txt));r.appendChild(el('span','amt',amt));nas.appendChild(r);
+    });
+    var t=el('div','nr tot');
+    t.appendChild(el('b','','Money'));
+    t.appendChild(el('span','',bal===0?(any?'All even':'Nothing settled yet'):((bal>0?pb:pa)+' owes '+(bal>0?pa:pb))));
+    t.appendChild(el('span','amt',bal===0?'':money(Math.abs(bal))));
+    nas.appendChild(t);
+  }
+  function match(){
+    var pa=selA.value,pb=selB.value;
+    strip.textContent='';info.textContent='';nas.textContent='';
+    var ca=0,cb=0;for(var q=1;q<=18;q++){if(val(pa,q)!==null)ca++;if(val(pb,q)!==null)cb++;}
+    $('mp-count').textContent='This match uses '+course.name+' scores only. '+pa+' has '+ca+' of 18 holes in, '+pb+' has '+cb+'.';
+    if(pa===pb){out.textContent='Pick two different golfers';return;}
+    var useNet=mode==='net',n=0,recv=null;
+    if(useNet){
+      var sa=STROKES[pa],sb=STROKES[pb];
+      if(sa===null||sb===null){
+        useNet=false;
+        info.textContent='Net needs a handicap for '+(sa===null?pa:pb)+'. Showing gross.';
+      }else{
+        n=Math.abs(sa-sb);recv=sa>sb?pa:(sb>sa?pb:null);
+        info.textContent=recv?(recv+' gets '+n+' stroke'+(n===1?'':'s')+', one on each of the '+n+' hardest holes.'):'Same handicap, so no strokes given.';
+      }
+    }
+    function given(h){var x=course.hcp[h-1];return (x<=n?1:0)+(x<=n-18?1:0);}
+    var up=0,played=0,decided=null,res=[];
+    for(var h=1;h<=18;h++){
+      var va=val(pa,h),vb=val(pb,h),cell=el('div');
+      cell.appendChild(el('small','',String(h)));
+      if(va!==null&&vb!==null){
+        var na=va-((useNet&&recv===pa)?given(h):0),nb=vb-((useNet&&recv===pb)?given(h):0);
+        if(!decided){
+          played++;
+          if(na<nb)up++;else if(nb<na)up--;
+          if(Math.abs(up)>18-played)decided={up:up,left:18-played};
+        }
+        res[h]=na<nb?1:(nb<na?-1:0);
+        if(na<nb){cell.className='wa';cell.appendChild(document.createTextNode(SHORT[pa]));}
+        else if(nb<na){cell.className='wb';cell.appendChild(document.createTextNode(SHORT[pb]));}
+        else cell.appendChild(document.createTextNode('–'));
+      }
+      strip.appendChild(cell);
+    }
+    nassau(res,pa,pb);
+    if(!played){out.textContent='Enter scores for both golfers';return;}
+    var lead=up>0?pa:pb,m=Math.abs(up);
+    if(decided)out.textContent=lead+' wins '+(decided.left>0?(m+' & '+decided.left):(m+' up'));
+    else if(played===18)out.textContent='Match tied';
+    else if(up===0)out.textContent='All square after '+played;
+    else out.textContent=lead+' is '+m+' up after '+played;
+  }
+
+
+  var mainGame='chicago',gmBody=$('gm-body'),gmNote=$('gm-note'),bChi=$('gm-chi'),bStb=$('gm-stb'),gmHead=$('gm-head');
+  try{if(localStorage.getItem('gb-main')==='stableford')mainGame='stableford';}catch(e){}
+  function money(x){return '$'+(Math.round(x*100)/100).toFixed(2).replace(/\.00$/,'');}
+  function roundGames(c){
+    var sc=all[c.id]||{},P={},active=[];
+    PLAYERS.forEach(function(p){
+      var s=sc[p]||{},st=STROKES[p],n=0,chi=0,stb=0,d=0;
+      for(var h=1;h<=18;h++){
+        var v=s[h];if(!(typeof v==='number'&&v>0))continue;n++;
+        var par=c.par[h-1],df=v-par;
+        chi+=df<=-2?8:df===-1?4:df===0?2:df===1?1:0;
+        if(st!==null){var x=c.hcp[h-1],g=(x<=st?1:0)+(x<=st-18?1:0);stb+=Math.max(0,2+par-(v-g));}
+        if(v===2)d++;
+      }
+      P[p]={n:n,chi:st===null?null:chi-(39-st),stb:st===null?null:stb,skins:0,deuces:d,pay:0,main:0,inAmt:0};
+      if(n)active.push(p);
+    });
+    var mainIn=active.filter(function(p){return isIn(c.id,p,'m');});
+    var skIn=active.filter(function(p){return isIn(c.id,p,'s');});
+    var deIn=active.filter(function(p){return isIn(c.id,p,'d');});
+    var aM=amt(c.id,'m'),aS=amt(c.id,'s'),aD=amt(c.id,'d');
+    mainIn.forEach(function(p){P[p].inAmt+=aM;});skIn.forEach(function(p){P[p].inAmt+=aS;});deIn.forEach(function(p){P[p].inAmt+=aD;});
+    var skinsT=0,deuceT=0;
+    for(var h=1;h<=18;h++){
+      var lo=99,cnt=0,who=null,ok=skIn.length>1;
+      skIn.forEach(function(p){var v=sc[p]&&sc[p][h];if(!(typeof v==='number'&&v>0)){ok=false;return;}if(v<lo){lo=v;cnt=1;who=p;}else if(v===lo)cnt++;});
+      if(ok&&cnt===1&&lo<c.par[h-1]){P[who].skins++;skinsT++;}
+    }
+    active.forEach(function(p){if(deIn.indexOf(p)<0)P[p].deuces=0;});
+    deIn.forEach(function(p){deuceT+=P[p].deuces;});
+    var key=mainGame==='chicago'?'chi':'stb';
+    var elig=mainIn.filter(function(p){return P[p][key]!==null;});
+    var pot=aM*mainIn.length,p2=pot>=25?Math.round(pot*0.36/5)*5:Math.round(pot*0.36),p1=pot-p2,sideS=aS*skIn.length,sideD=aD*deIn.length;
+    if(elig.length===1)P[elig[0]].pay+=pot;
+    else if(elig.length>1){
+      var vals=elig.map(function(p){return P[p][key];}).sort(function(a,b){return b-a;});
+      var top=elig.filter(function(p){return P[p][key]===vals[0];});
+      if(top.length>1)top.forEach(function(p){P[p].pay+=pot/top.length;});
+      else{
+        P[top[0]].pay+=p1;
+        var sec=elig.filter(function(p){return P[p][key]===vals[1];});
+        sec.forEach(function(p){P[p].pay+=p2/sec.length;});
+      }
+    }
+    active.forEach(function(p){P[p].main=P[p].pay;});
+    var complete=active.length>1&&active.every(function(p){return P[p].n===18;});
+    var rolled=(complete||!!locks[c.id])&&!deuceT&&sideD>0;
+    var skPot=sideS+(rolled?sideD:0);
+    if(skinsT)skIn.forEach(function(p){P[p].pay+=skPot*P[p].skins/skinsT;});
+    if(deuceT)deIn.forEach(function(p){P[p].pay+=sideD*P[p].deuces/deuceT;});
+    return {P:P,active:active,mainIn:mainIn,skIn:skIn,deIn:deIn,complete:complete,rolled:rolled,pot:pot,sideS:sideS,sideD:sideD,aM:aM,aS:aS,aD:aD,skinsT:skinsT,deuceT:deuceT};
+  }
+  function gamesPaint(){
+    if(!gmBody)return;
+    whoPaint();amtPaint();
+    bChi.setAttribute('aria-pressed',mainGame==='chicago'?'true':'false');
+    bStb.setAttribute('aria-pressed',mainGame==='stableford'?'true':'false');
+    gmHead.textContent=mainGame==='chicago'?'Chi':'Stbl';
+    var g=roundGames(course),key=mainGame==='chicago'?'chi':'stb';
+    gmBody.textContent='';
+    if(!g.active.length){gmNote.textContent='Enter scores above and the pot works itself out here.';return;}
+    var order=g.active.slice().sort(function(a,b){
+      var na=g.P[a].pay-g.P[a].inAmt,nb=g.P[b].pay-g.P[b].inAmt;
+      if(na!==nb)return nb-na;
+      return PLAYERS.indexOf(a)-PLAYERS.indexOf(b);
+    });
+    order.forEach(function(p){
+      var r=el('tr'),th=el('th','',p),q=g.P[p],m=q[key],inMain=g.mainIn.indexOf(p)>=0,net=q.pay-q.inAmt;th.scope='row';r.appendChild(th);
+      r.appendChild(el('td','s',(!inMain||m===null)?'–':(mainGame==='chicago'&&m>0?'+'+m:String(m))));
+      r.appendChild(el('td','s',q.skins?String(q.skins):''));
+      r.appendChild(el('td','s',q.deuces?String(q.deuces):''));
+      r.appendChild(el('td','s',q.inAmt?money(q.inAmt):'Out'));
+      r.appendChild(el('td','s',q.pay?money(q.pay):''));
+      r.appendChild(el('td','s '+(net>0.005?'w':(net<-0.005?'l':'')),q.inAmt||q.pay?signed(net):''));
+      gmBody.appendChild(r);
+    });
+    var t='Pots this round: main '+money(g.pot)+', skins '+money(g.sideS)+', deuces '+money(g.sideD)+'. ';
+    t+=g.complete?'Round complete, so this is final.':'Money is as it stands and is final once everyone has 18 holes in.';
+    if(!g.skinsT)t+=' No skins yet.';
+    if(g.rolled)t+=' Nobody made a 2, so the '+money(g.sideD)+' deuce pot went into skins.';
+    else if(!g.deuceT)t+=' No deuces yet. If nobody makes one, the deuce pot goes into skins.';
+    gmNote.textContent=t;
+  }
+  function setMain(m){mainGame=m;try{localStorage.setItem('gb-main',m);}catch(e){}paint();}
+  bChi.addEventListener('click',function(){setMain('chicago');});
+  bStb.addEventListener('click',function(){setMain('stableford');});
+
+  function fbAdapter(){
+    firebase.initializeApp(window.GB_FB);
+    var rdb=firebase.database();
+    function err(e){var m=String((e&&(e.code||e.message))||'');return {code:/permission/i.test(m)?'not_granted':'unavailable',message:m};}
+    function snapOf(v){var docs=[];v=v||{};Object.keys(v).forEach(function(k){var d=v[k];docs.push({id:k,data:function(){return d;}});});return {docs:docs,metadata:{fromCache:false}};}
+    return {
+      collection:function(name){
+        var ref=rdb.ref(name);
+        return {
+          onSnapshot:function(next,fail){var cb=ref.on('value',function(s){next(snapOf(s.val()));},function(e){fail(err(e));});return function(){ref.off('value',cb);};},
+          get:function(){return ref.once('value').then(function(s){return snapOf(s.val());},function(e){throw err(e);});}
+        };
+      },
+      raw:function(path,val){return rdb.ref(path).set(val).catch(function(e){throw err(e);});},
+      watch:function(name,cb){rdb.ref(name).on('value',function(s){cb(s.val()||{});},function(){});},
+      doc:function(path){
+        var ref=rdb.ref(path);
+        return {
+          update:function(patch){
+            var flat={};
+            (function walk(o,pre){Object.keys(o).forEach(function(k){var v=o[k];if(v&&typeof v==='object')walk(v,pre+k+'/');else flat[pre+k]=v;});})(patch,'');
+            return ref.update(flat).catch(function(e){throw err(e);});
+          },
+          set:function(d){return ref.set(d).catch(function(e){throw err(e);});}
+        };
+      }
+    };
+  }
+  var locks={},bets={},outs={},amts={};
+  function amt(cid,g){var a=amts[cid],v=a&&a[g];return (typeof v==='number'&&v>=0&&v<=1000)?v:(g==='m'?10:5);}
+  function isIn(cid,p,g){var o=outs[cid];return !(o&&o[p]&&o[p][g]);}
+  var lkBtn=$('lk-btn'),lkMsg=$('lk-msg'),betsEl=$('mp-bets'),saveBtn=$('mp-save');
+  var stList=$('st-list'),stBody=$('st-body'),stNote=$('st-note'),potT=$('pot-total'),potO=$('pot-out'),potL=$('pot-left');
+  function kvLocalLoad(){
+    try{locks=JSON.parse(localStorage.getItem('gb-locks')||'{}')||{};bets=JSON.parse(localStorage.getItem('gb-bets')||'{}')||{};outs=JSON.parse(localStorage.getItem('gb-outs')||'{}')||{};amts=JSON.parse(localStorage.getItem('gb-amts')||'{}')||{};}catch(e){locks={};bets={};outs={};amts={};}
+  }
+  function kvSet(kind,cid,key,val){
+    if(fbOk&&db&&db.raw)return db.raw(kind+'/'+cid+(key?'/'+key:''),val);
+    if(kind==='locks'){if(val===null)delete locks[cid];else locks[cid]=val;}
+    else if(kind==='outs'){var pg=key.split('/'),o=outs[cid]=outs[cid]||{};o[pg[0]]=o[pg[0]]||{};if(val===null)delete o[pg[0]][pg[1]];else o[pg[0]][pg[1]]=val;}
+    else if(kind==='amts'){amts[cid]=amts[cid]||{};if(val===null)delete amts[cid][key];else amts[cid][key]=val;}
+    else{bets[cid]=bets[cid]||{};if(val===null)delete bets[cid][key];else bets[cid][key]=val;}
+    try{localStorage.setItem('gb-'+kind,JSON.stringify(kind==='locks'?locks:(kind==='outs'?outs:(kind==='amts'?amts:bets))));}catch(e){}
+    paint();
+    return Promise.resolve();
+  }
+  function holeRes(c,pa,pb,net){
+    var sc=all[c.id]||{},sa=STROKES[pa],sb=STROKES[pb],n=0,recv=null,res=[];
+    if(net&&sa!==null&&sb!==null){n=Math.abs(sa-sb);recv=sa>sb?pa:(sb>sa?pb:null);}
+    for(var h=1;h<=18;h++){
+      var va=sc[pa]&&sc[pa][h],vb=sc[pb]&&sc[pb][h];
+      if(!(typeof va==='number'&&va>0&&typeof vb==='number'&&vb>0))continue;
+      var x=c.hcp[h-1],g=(x<=n?1:0)+(x<=n-18?1:0);
+      var na=va-(recv===pa?g:0),nb=vb-(recv===pb?g:0);
+      res[h]=na<nb?1:(nb<na?-1:0);
+    }
+    return res;
+  }
+  function betBal(res,st){
+    var bal=0,any=false;
+    [[1,9],[10,18],[1,18]].forEach(function(x){
+      var up=0,pl=0,dec=false,n=x[1]-x[0]+1;
+      for(var h=x[0];h<=x[1];h++){
+        if(res[h]===undefined||dec)continue;
+        pl++;up+=res[h];if(Math.abs(up)>n-pl)dec=true;
+      }
+      if(dec){bal+=up>0?st:-st;any=true;}
+      else if(pl===n)any=true;
+    });
+    return {bal:bal,any:any};
+  }
+  function tripMoney(){
+    var net={},won={},paid={},betNet={},rounds=[],cSk=0,cDe=0,kSk={},kDe={},out=0;
+    PLAYERS.forEach(function(p){net[p]=0;won[p]=0;paid[p]=0;betNet[p]=0;});
+    COURSES.forEach(function(c){
+      var g=roundGames(c),fin=!!locks[c.id]||g.complete;
+      if(!g.active.length)return;
+      if(!fin){rounds.push(c.name+' (in progress, not counted)');return;}
+      rounds.push(c.name+(locks[c.id]?' (locked)':' (complete)'));
+      g.mainIn.forEach(function(p){paid[p]+=g.aM;net[p]-=g.aM;});
+      g.active.forEach(function(p){var m=g.P[p].main||0;won[p]+=m;net[p]+=m;out+=m;});
+      g.skIn.forEach(function(p){paid[p]+=g.aS;net[p]-=g.aS;kSk[p]=(kSk[p]||0)+g.aS;});
+      g.deIn.forEach(function(p){paid[p]+=g.aD;net[p]-=g.aD;kDe[p]=(kDe[p]||0)+g.aD;});
+      cSk+=g.sideS;cDe+=g.sideD;
+      if(!g.deuceT){cSk+=cDe;cDe=0;Object.keys(kDe).forEach(function(p){kSk[p]=(kSk[p]||0)+kDe[p];});kDe={};}
+      if(g.skinsT){g.skIn.forEach(function(p){var x=cSk*g.P[p].skins/g.skinsT;won[p]+=x;net[p]+=x;});out+=cSk;cSk=0;kSk={};}
+      if(g.deuceT){g.deIn.forEach(function(p){var x=cDe*g.P[p].deuces/g.deuceT;won[p]+=x;net[p]+=x;});out+=cDe;cDe=0;kDe={};}
+      var B=bets[c.id]||{};
+      Object.keys(B).forEach(function(k){
+        var ab=k.split('_'),b=B[k];
+        if(ab.length!==2||PLAYERS.indexOf(ab[0])<0||PLAYERS.indexOf(ab[1])<0||!b)return;
+        var r=betBal(holeRes(c,ab[0],ab[1],!!b.net),+b.stake||0);
+        net[ab[0]]+=r.bal;net[ab[1]]-=r.bal;betNet[ab[0]]+=r.bal;betNet[ab[1]]-=r.bal;
+      });
+    });
+    var held=cSk+cDe;
+    Object.keys(kSk).forEach(function(p){net[p]+=kSk[p];paid[p]-=kSk[p];});
+    Object.keys(kDe).forEach(function(p){net[p]+=kDe[p];paid[p]-=kDe[p];});
+    var debt=[],cred=[],tr=[];
+    PLAYERS.forEach(function(p){var v=Math.round(net[p]*100)/100;if(v<-0.005)debt.push({p:p,v:-v});else if(v>0.005)cred.push({p:p,v:v});});
+    debt.sort(function(a,b){return b.v-a.v;});cred.sort(function(a,b){return b.v-a.v;});
+    var i=0,k=0;
+    while(i<debt.length&&k<cred.length){
+      var x=Math.min(debt[i].v,cred[k].v);
+      if(x>0.005)tr.push({from:debt[i].p,to:cred[k].p,amt:x});
+      debt[i].v-=x;cred[k].v-=x;
+      if(debt[i].v<0.005)i++;
+      if(cred[k].v<0.005)k++;
+    }
+    return {net:net,won:won,paid:paid,betNet:betNet,rounds:rounds,transfers:tr,out:out,held:held};
+  }
+  function signed(v){v=Math.round(v*100)/100;return v===0?'$0':(v>0?'+':'-')+money(Math.abs(v));}
+  function settlePaint(tm){
+    if(!stList)return;
+    var pm=0,ps=0,pd=0;
+    COURSES.forEach(function(c){PLAYERS.forEach(function(p){if(isIn(c.id,p,'m'))pm+=amt(c.id,'m');if(isIn(c.id,p,'s'))ps+=amt(c.id,'s');if(isIn(c.id,p,'d'))pd+=amt(c.id,'d');});});
+    var planned=pm+ps+pd;
+    $('pot-m').textContent=money(pm);$('pot-s').textContent=money(ps);$('pot-d').textContent=money(pd);
+    potT.textContent=money(planned);potO.textContent=money(tm.out);potL.textContent=money(Math.max(0,planned-tm.out));
+    stList.textContent='';
+    if(!tm.transfers.length){
+      var e=el('div','srow');e.appendChild(el('span','','Nothing to settle yet.'));stList.appendChild(e);
+    }
+    tm.transfers.forEach(function(t){
+      var r=el('div','srow');
+      r.appendChild(el('b','',t.from));r.appendChild(el('span','','pays'));r.appendChild(el('b','',t.to));
+      r.appendChild(el('span','amt',money(t.amt)));
+      stList.appendChild(r);
+    });
+    stBody.textContent='';
+    PLAYERS.slice().sort(function(a,b){return tm.net[b]-tm.net[a]||PLAYERS.indexOf(a)-PLAYERS.indexOf(b);}).forEach(function(p){
+      var r=el('tr'),th=el('th','',p);th.scope='row';r.appendChild(th);
+      r.appendChild(el('td','s',tm.paid[p]?money(tm.paid[p]):''));
+      r.appendChild(el('td','s',tm.won[p]?money(tm.won[p]):''));
+      r.appendChild(el('td','s',tm.betNet[p]?signed(tm.betNet[p]):''));
+      var n=el('td','s '+(tm.net[p]>0.005?'w':(tm.net[p]<-0.005?'l':'')),(tm.paid[p]||tm.won[p]||tm.betNet[p])?signed(tm.net[p]):'');
+      r.appendChild(n);stBody.appendChild(r);
+    });
+    var t=tm.rounds.length?('Rounds: '+tm.rounds.join(', ')+'.'):'No rounds have scores yet.';
+    if(tm.held>0.005)t+=' An unclaimed skins pot of '+money(tm.held)+' is carrying to the next round, and is shown as not yet paid in.';
+    stNote.textContent=t;
+  }
+  function lockPaint(){
+    if(!lkBtn)return;
+    var L=!!locks[course.id];
+    lkBtn.textContent=L?'Unlock round':'Finish and lock round';
+    lkBtn.disabled=readOnly;
+    tilesPaint();
+    lkMsg.textContent=L?(course.name+' is locked. Scores are final and count in Settle up.'):'Lock the round when everyone is done, so a score cannot be changed by accident.';
+  }
+  lkBtn.addEventListener('click',function(){
+    var L=!!locks[course.id];
+    kvSet('locks',course.id,null,L?null:true).catch(function(){lkMsg.textContent='The lock did not save. The Firebase rules need the locks section published.';});
+  });
+  function betsPaint(){
+    if(!betsEl)return;
+    var B=bets[course.id]||{},keys=Object.keys(B).sort();
+    betsEl.textContent='';betsEl.hidden=!keys.length;
+    keys.forEach(function(k){
+      var ab=k.split('_'),b=B[k];if(ab.length!==2||!b)return;
+      var st=+b.stake||0,r=betBal(holeRes(course,ab[0],ab[1],!!b.net),st);
+      var row=el('div','brow'),left=el('div');
+      left.appendChild(el('b','',ab[0]+' vs '+ab[1]));
+      left.appendChild(el('small','',(b.net?'Net':'Gross')+' · '+money(st)+' front, back and 18'));
+      row.appendChild(left);
+      row.appendChild(el('span','amt',r.bal===0?(r.any?'Even':'Open'):((r.bal>0?ab[0]:ab[1])+' +'+money(Math.abs(r.bal)))));
+      var x=el('button','del','Remove');x.type='button';
+      x.addEventListener('click',function(){kvSet('bets',course.id,k,null).catch(function(){$('mp-msg').textContent='That bet did not remove. Try again.';});});
+      row.appendChild(x);betsEl.appendChild(row);
+    });
+  }
+  saveBtn.addEventListener('click',function(){
+    var pa=selA.value,pb=selB.value;
+    if(pa===pb)return;
+    var two=[pa,pb].sort();
+    var mm=$('mp-msg');mm.textContent='Saving\u2026';
+    kvSet('bets',course.id,two[0]+'_'+two[1],{stake:stake(),net:mode==='net'}).then(function(){mm.textContent='Bet saved. It is listed below and counts in Trip money.';},function(){mm.textContent='The bet did not save. The Firebase rules need the bets section published.';});
+  });
+
+  var pick=$('pk'),pkLbl=$('pk-lbl'),pkBtns=[].slice.call(document.querySelectorAll('#pk [data-n]')),cur=null,curList=PLAYERS;
+  function pkShow(p,h){
+    if(readOnly||locks[course.id]){pkHide();return;}
+    cur={p:p,h:h};
+    pick.hidden=false;document.body.classList.add('picking');
+    pkLbl.textContent=p+' · Hole '+h+' · Par '+course.par[h-1];
+    pkBtns.forEach(function(b){
+      var k=+b.getAttribute('data-n'),df=k-course.par[h-1];
+      var lab=k===1?'Ace':(df<=-3?'Albatross':df===-2?'Eagle':df===-1?'Birdie':df===0?'Par':df===1?'Bogey':df===2?'Double':df===3?'Triple':'+'+df);
+      b.className=df===0?'par':'';
+      b.textContent='';b.appendChild(document.createTextNode(String(k)));b.appendChild(el('small','',lab));
+    });
+    paint();
+    var inp=inputs[p+'-'+h];
+    if(inp&&inp.getBoundingClientRect){
+      try{
+        var r=inp.getBoundingClientRect(),top=pick.getBoundingClientRect().top;
+        if(r.bottom>top-10)window.scrollBy(0,r.bottom-top+10);
+        else if(r.top<90)window.scrollBy(0,r.top-90);
+      }catch(e){}
+    }
+  }
+  function pkHide(){cur=null;pick.hidden=true;document.body.classList.remove('picking');paint();}
+  function pkNext(){
+    if(!cur)return;
+    var i=curList.indexOf(cur.p),p,h=cur.h;
+    if(i>=0&&i<curList.length-1)p=curList[i+1];
+    else{p=curList[0];h=cur.h+1;}
+    if(h>18){pkHide();return;}
+    pkShow(p,h);
+  }
+  function pkSet(n){if(!cur)return;edit(cur.p,cur.h,String(n));pkNext();}
+  pkBtns.forEach(function(b){b.addEventListener('click',function(){pkSet(+b.getAttribute('data-n'));});});
+  $('pk-plus').addEventListener('click',function(){if(!cur)return;var v=val(cur.p,cur.h);edit(cur.p,cur.h,String(v&&v>=9?v+1:10));});
+  $('pk-clear').addEventListener('click',function(){if(cur)edit(cur.p,cur.h,'');});
+  $('pk-skip').addEventListener('click',pkNext);
+  $('pk-done').addEventListener('click',pkHide);
+  document.addEventListener('keydown',function(e){
+    if(!cur||pick.hidden)return;
+    if(e.key>='1'&&e.key<='9'){e.preventDefault();pkSet(+e.key);}
+    else if(e.key==='Escape')pkHide();
+    else if(e.key==='Backspace'||e.key==='Delete'){e.preventDefault();edit(cur.p,cur.h,'');}
+  });
+
+  var whoEl=$('who');
+  var GAMES=[['m','Main'],['s','Skins'],['d','Deuces']];
+  function whoPaint(){
+    if(!whoEl)return;
+    whoEl.textContent='';
+    var off=false;
+    PLAYERS.forEach(function(p){
+      var row=el('div','wrow'),nm=el('button','wn',p);nm.type='button';nm.disabled=off;
+      nm.title='Tap to switch all three for '+p;
+      var allIn=GAMES.every(function(g){return isIn(course.id,p,g[0]);});
+      nm.addEventListener('click',function(){
+        GAMES.forEach(function(g){kvSet('outs',course.id,p+'/'+g[0],allIn?true:null).catch(function(){$('who-msg').textContent='That did not save. The Firebase rules need the outs section published.';});});
+      });
+      row.appendChild(nm);
+      GAMES.forEach(function(g){
+        var on=isIn(course.id,p,g[0]),b=el('button','chip',g[1]+' '+money(amt(course.id,g[0])));b.type='button';b.disabled=off;
+        b.setAttribute('aria-pressed',on?'true':'false');
+        b.addEventListener('click',function(){
+          kvSet('outs',course.id,p+'/'+g[0],on?true:null).catch(function(){$('who-msg').textContent='That did not save. The Firebase rules need the outs section published.';});
+        });
+        row.appendChild(b);
+      });
+      whoEl.appendChild(row);
+    });
+  }
+
+  var amIn={m:$('am-m'),s:$('am-s'),d:$('am-d')};
+  function amtPaint(){
+    var off=readOnly||!!locks[course.id];
+    ['m','s','d'].forEach(function(g){var i=amIn[g];if(!i)return;i.disabled=off;if(document.activeElement!==i)i.value=String(amt(course.id,g));});
+  }
+  ['m','s','d'].forEach(function(g){
+    var i=amIn[g];if(!i)return;
+    i.addEventListener('change',function(){
+      var v=parseFloat(i.value);
+      if(!(v>=0&&v<=1000)){i.value=String(amt(course.id,g));return;}
+      kvSet('amts',course.id,g,Math.round(v*100)/100).catch(function(){$('who-msg').textContent='That amount did not save. The Firebase rules need the amts section published.';});
+    });
+  });
+
+  function goReadOnly(msg){
+    readOnly=true;say(msg);
+    if(db){db.collection('scores').get().then(function(s){applySnap(s);paint();},function(){paint();});}
+    paint();
+  }
+
+  function edit(p,h,raw){
+    if(locks[course.id]){paint();return;}
+    var v=parseInt(raw,10);
+    if(!(v>0&&v<30))v=null;
+    scores[p]=scores[p]||{};
+    if(v===null)delete scores[p][h];else scores[p][h]=v;
+    paint();
+    if(!shared){saveLocal();return;}
+    if(readOnly)return;
+    var cid=course.id;
+    chain=chain.then(function(){
+      var ref=db.doc('scores/'+cid),patch={s:{}};patch.s[p]={};patch.s[p][h]=v;
+      return ref.update(patch).catch(function(err){
+        if(err&&err.code==='invalid_argument')return ref.set({s:clone(all[cid])});
+        throw err;
+      });
+    }).catch(function(err){
+      var c=err&&err.code;
+      if(c==='invalid_argument'||c==='not_granted'||c==='revoked')goReadOnly("You can see the group's scores here, but this account cannot change them.");
+      else say('That score did not save. Check your connection and enter it again.');
+    });
+  }
+
+  var GROUPS={
+    sunriver:[['Cole','Augmon','Scott','Keldon'],['Chris','Matt','Brian']],
+    wolfcreek:[['Chris','Brian','Matt','Scott'],['Cole','Augmon','Keldon']],
+    casablanca:[['Chris','Cole','Brian','Keldon'],['Augmon','Matt','Scott']],
+    copperrock:[['Brian','Cole','Augmon','Matt'],['Chris','Scott','Keldon']]
+  };
+  var gsel='0',grpBtns=[].slice.call(document.querySelectorAll('#sc-grp button')),grpNames=$('sc-grp-names');
+  try{var gs0=localStorage.getItem('gb-grp');if(gs0==='0'||gs0==='1'||gs0==='all')gsel=gs0;}catch(e){}
+  grpBtns.forEach(function(b){b.addEventListener('click',function(){gsel=b.getAttribute('data-g');try{localStorage.setItem('gb-grp',gsel);}catch(e){}build();paint();});});
+  var tiles=[].slice.call(document.querySelectorAll('.tile'));
+  tiles.forEach(function(b){b.addEventListener('click',function(){sel.value=b.getAttribute('data-c');sel.dispatchEvent(new Event('change'));});});
+  function tilesPaint(){tiles.forEach(function(b){var id=b.getAttribute('data-c');b.setAttribute('aria-pressed',id===course.id?'true':'false');b.querySelector('small').textContent=(CD[id]||'')+(locks[id]?' \u00b7 Locked':'');});}
+  var CC={sunriver:'var(--d1)',wolfcreek:'var(--d2)',casablanca:'var(--d3)',copperrock:'var(--d4)'};
+  var CD={sunriver:'Sat Feb 20',wolfcreek:'Sun Feb 21',casablanca:'Mon Feb 22',copperrock:'Tue Feb 23'};
+  function loadCourse(){
+    $('scores-view').style.setProperty('--cc',CC[course.id]||'var(--green)');
+    $('sc-bar').textContent=course.name+' \u00b7 '+(CD[course.id]||'');
+    $('gm-bar').textContent=$('sc-bar').textContent;$('games-view').style.setProperty('--cc',CC[course.id]||'var(--green)');
+    build();useCourse();paint();
+  }
+
+  function subscribe(){
+    var got=false;
+    if(!readOnly)say('Loading the group\u2019s scores\u2026');
+    timer=setTimeout(function(){if(!got)say('Shared scores cannot be reached yet. Still trying.');},10000);
+    unsub=db.collection('scores').onSnapshot(function(s){
+      if(!s.metadata.fromCache&&timer){clearTimeout(timer);timer=null;}
+      got=true;applySnap(s);
+      if(!readOnly)say(HELP+' Everyone sees the same card.');
+      paint();
+    },function(){
+      if(timer){clearTimeout(timer);timer=null;}
+      shared=false;unsub=null;loadAllLocal();useCourse();paint();
+      say('Shared scores are unavailable. Scores entered now stay on this phone.');
+    });
+  }
+
+  COURSES.forEach(function(c){var o=el('option','',c.name+' ('+c.when+')');o.value=c.id;sel.appendChild(o);});
+  PLAYERS.forEach(function(p){selA.appendChild(el('option','',p));selB.appendChild(el('option','',p));});
+  selA.value='Matt';selB.value='Augmon';loadStake();
+  try{var last=localStorage.getItem('gb-sc-course');COURSES.forEach(function(c){if(c.id===last){course=c;sel.value=c.id;}});}catch(e){}
+  sel.addEventListener('change',function(){
+    COURSES.forEach(function(c){if(c.id===sel.value)course=c;});
+    try{localStorage.setItem('gb-sc-course',course.id);}catch(e){}
+    loadCourse();
+  });
+  selA.addEventListener('change',function(){loadStake();match();});selB.addEventListener('change',function(){loadStake();match();});
+  function setMode(m){mode=m;bGross.setAttribute('aria-pressed',m==='gross'?'true':'false');bNet.setAttribute('aria-pressed',m==='net'?'true':'false');match();}
+  bGross.addEventListener('click',function(){setMode('gross');});
+  bNet.addEventListener('click',function(){setMode('net');});
+
+  kvLocalLoad();loadAllLocal();buildTrip();loadCourse();
+  say(HELP+' Scores stay on this phone.');
+  var fbOk=false;
+  if(window.firebase&&window.GB_FB){
+    try{db=fbAdapter();fbOk=true;shared=true;all={};locks={};bets={};outs={};amts={};useCourse();paint();subscribe();db.watch('locks',function(v){locks=v;paint();});db.watch('bets',function(v){bets=v;paint();});db.watch('outs',function(v){outs=v;paint();});db.watch('amts',function(v){amts=v;paint();});}catch(e){db=null;shared=false;loadAllLocal();useCourse();paint();}
+  }
+  if(!fbOk&&window.claude&&typeof window.claude.use==='function'){
+    window.claude.use('db').then(function(d){
+      if(!d)return;
+      db=d;shared=true;all={};useCourse();paint();subscribe();
+      window.claude.use('user').then(function(u){return u&&u.can?u.can('data.write'):null;}).then(function(ok){
+        if(ok===false){readOnly=true;say("You can see the group's scores here. Entering them needs Contributor access to this page.");paint();}
+      }).catch(function(){});
+    }).catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
